@@ -27,6 +27,9 @@ public class Application {
 }
 ```
 
+___
+
+
 To switch to using a different command line argument style, e.g.
 ```sbtshell
 java -jar myApplication -strarg="some string value" -flagarg 
@@ -51,8 +54,8 @@ public class Application {
     }
 }
 ```
-<br>
 
+___
 
 To switch off the default ```-``` prefixing but still use space delimited args, e.g.
 ```sbtshell
@@ -78,6 +81,9 @@ public class Application {
     }
 }
 ```
+
+___
+
 
 Another occasionally used command line argument style is tou use ```%``` as a prefix and suffix for argument names (but still with spaces between argument names and values), e.g.
 ```sbtshell
