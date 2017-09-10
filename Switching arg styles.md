@@ -85,7 +85,7 @@ public class Application {
 ___
 
 
-Another occasionally used command line argument style is tou use ```%``` as a prefix and suffix for argument names (but still with spaces between argument names and values), e.g.
+Another occasionally used command line argument style is to use ```%``` as a prefix and suffix for argument names (but still with spaces between argument names and values), e.g.
 ```sbtshell
 java -jar myApplication.jar %infile% "C:/temp/inputfile.xxx" %outfile% "C:/temp/outputfile.xxx"
 ```
