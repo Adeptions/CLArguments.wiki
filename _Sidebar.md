@@ -1,6 +1,6 @@
 [[Home]]
 
-[[Examples]]
+Examples
 - [[Switching arg styles]]
 - [[Defining an enum argument]]
 
