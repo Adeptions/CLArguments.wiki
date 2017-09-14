@@ -84,3 +84,49 @@ public class Application {
     }
 }
 ```
+
+___
+
+Alternatively, to avoid having to write classes for your typed argument, you can use the [GenericArgumentDefinition](https://adeptions.github.io/CLArguments/index.html?com/adeptions/clarguments/definitions/GenericArgumentDefinition.html) to define the enum typed argument and just supply the raw value converter, e.g.
+```java
+import com.adeptions.clarguments.*;
+import com.adeptions.clarguments.definitions.*;
+import com.adeptions.clarguments.arguments.*;
+import com.adeptions.clarguments.converters.*;
+
+import java.net.Proxy;
+
+public class Application {
+    public static void main(String[] args) throws BadArgException {
+        // define arguments...
+        ArgumentDefinitions argumentDefinitions = new ArgumentDefinitions(
+            new StringArgumentDefinition("proxyAddress", "The address of the proxy"),
+            new GenericArgumentDefinition<Proxy.Type>("proxyType2", "The type of the proxy (DIRECT|HTTP|SOCKS)", new ArgumentValueConverter<Proxy.Type>() {
+                @Override
+                public Proxy.Type convert(int tokenPosition, String rawValue, Argument argument, ArgName specifiedArgName) throws BadArgException {
+                    for (Proxy.Type type: Proxy.Type.values()) {
+                        if (type.name().equals(rawValue)) {
+                            return type;
+                        }
+                    }
+                    throw new BadArgException(PredefinedBadArgReasons.INVALID_VALUE, tokenPosition, "Value '" + rawValue + "' is not a valid proxy type", argument, specifiedArgName);
+                }
+            })
+        );
+
+        // parse args...
+        Arguments arguments = argumentDefinitions.parseArgs(args);
+
+        if (arguments.hasParsingExceptions()) {
+            // display parsing exceptions...
+            for (BadArgException badArgException: arguments.getParsingExceptions()) {
+                System.err.println(badArgException.getMessage());
+            }
+        } else {
+            // display arguments...
+            System.out.println("proxyAddress = " + arguments.get("proxyAddress").getValue());
+            System.out.println("proxyType = " + arguments.get("proxyType").getValue());
+        }
+    }
+}
+```
