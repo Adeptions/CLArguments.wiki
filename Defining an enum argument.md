@@ -87,7 +87,8 @@ public class Application {
 
 ___
 
-Alternatively, to avoid having to write classes for your typed argument, you can use the [GenericArgumentDefinition](https://adeptions.github.io/CLArguments/index.html?com/adeptions/clarguments/definitions/GenericArgumentDefinition.html) to define the enum typed argument and just supply the raw value converter, e.g.
+Alternatively, to avoid having to write classes for your typed argument, you can use 
+the [GenericArgumentDefinition](https://adeptions.github.io/CLArguments/index.html?com/adeptions/clarguments/definitions/GenericArgumentDefinition.html) to define the enum typed argument and just supply the raw value converter, e.g.
 ```java
 import com.adeptions.clarguments.*;
 import com.adeptions.clarguments.definitions.*;
